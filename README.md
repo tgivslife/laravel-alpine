@@ -21,6 +21,7 @@ Based on the official `php:*-fpm-alpine` images. Tags: `[php version]-laravel-al
 
 | Folder                 | Base                 | Published by   |
 |------------------------|----------------------|----------------|
+| [8.6](./8.6/README.md) | `php:8.6-fpm-alpine` | GitHub Actions |
 | [8.5](./8.5/README.md) | `php:8.5-fpm-alpine` | GitHub Actions |
 | [8.4](./8.4/README.md) | `php:8.4-fpm-alpine` | GitHub Actions |
 
@@ -38,7 +39,7 @@ A working sample application (Laravel + Vue starter kit, scheduler + horizon tes
 ### Deprecated
 
 These images are no longer updated, as they are not used in production: they get no PHP, base image or package updates,
-security fixes included. Their published tags stay on [Docker Hub](https://hub.docker.com/r/stsdockerhub/php/tags); use 8.4 or 8.5 instead.
+security fixes included. Their published tags stay on [Docker Hub](https://hub.docker.com/r/stsdockerhub/php/tags); use 8.4, 8.5 or 8.6 instead.
 Their folders were removed from `master`; each one's source and README are kept at its last tag.
 
 | PHP | Last tag                    | Source                                                                                |
@@ -101,7 +102,7 @@ Version arguments (`PHP_VERSION`, `ALPINE_VERSION`, ...) are listed in each imag
 
 ## Environment variables
 
-Set at runtime with `--env` (_docker run --env VAR1=value1_). The defaults below apply to every image (8.4, 8.5, debian/8.4, debian/8.5).
+Set at runtime with `--env` (_docker run --env VAR1=value1_). The defaults below apply to every image (8.4, 8.5, 8.6, debian/8.4, debian/8.5).
 
 #### OS
 
@@ -121,7 +122,7 @@ Set at runtime with `--env` (_docker run --env VAR1=value1_). The defaults below
 | Variable                  | Default | Description |
 |---------------------------|---------|-------------|
 | `PHP_MAX_EXECUTION_TIME`  | `60`    | Maximum execution time of each script, in seconds. |
-| `PHP_MEMORY_LIMIT`        | `128M`  | Maximum amount of memory a script may consume. On PHP 8.5 only `memory_limit` is set; `max_memory_limit` stays `-1`, so `ini_set('memory_limit', ...)` can still raise the limit at runtime. |
+| `PHP_MEMORY_LIMIT`        | `128M`  | Maximum amount of memory a script may consume. On PHP 8.5 and 8.6 only `memory_limit` is set; `max_memory_limit` stays `-1`, so `ini_set('memory_limit', ...)` can still raise the limit at runtime. |
 | `PHP_UPLOAD_MAX_FILESIZE` | `50M`   | Maximum allowed size for uploaded files. |
 | `PHP_POST_MAX_SIZE`       | `50M`   | Maximum size of POST data that PHP will accept. `0` disables the limit. |
 
@@ -171,6 +172,7 @@ Each image has its own workflow, which reads the versions from that image's `Doc
 
 | Image      | Dockerfile                                       | Workflow                                               | Tag pattern                  |
 |------------|--------------------------------------------------|--------------------------------------------------------|------------------------------|
+| 8.6        | [8.6/Dockerfile](./8.6/Dockerfile)               | [8.6-alpine.yml](./.github/workflows/8.6-alpine.yml)   | `8.6.*-laravel-alpine*`      |
 | 8.5        | [8.5/Dockerfile](./8.5/Dockerfile)               | [8.5-alpine.yml](./.github/workflows/8.5-alpine.yml)   | `8.5.*-laravel-alpine*`      |
 | debian/8.5 | [debian/8.5/Dockerfile](./debian/8.5/Dockerfile) | [8.5-debian.yml](./.github/workflows/8.5-debian.yml)   | `8.5.*-laravel-trixie`       |
 | 8.4        | [8.4/Dockerfile](./8.4/Dockerfile)               | [8.4-alpine.yml](./.github/workflows/8.4-alpine.yml)   | `8.4.*-laravel-alpine*`      |
