@@ -37,8 +37,10 @@ ENV TZ="Europe/Bucharest" \
     NGINX_WORKER_RLIMIT_NOFILE="65535" \
     NGINX_WORKER_CONNECTIONS="4096"
 
+# Upgrade the base image's packages, as it can lag behind Alpine's security fixes (e.g. busybox)
 # Add Build Dependencies | # Configure & Install Extension | # Remove Build Dependencies | # Add runtime deps
-RUN apk add --no-cache tzdata \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache tzdata \
       libbz2 \
       libpq \
       libpng \
