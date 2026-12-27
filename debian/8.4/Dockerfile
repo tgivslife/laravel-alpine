@@ -5,7 +5,7 @@
 # ships only /usr/local plus the runtime libraries the binaries actually link against.
 #
 
-ARG DEBIAN_VERSION=trixie-20261123-slim
+ARG DEBIAN_VERSION=trixie-20261218-slim
 ARG PHP_VERSION=8.4.29
 ARG PHP_SHA256=f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47
 ARG NGINX_VERSION=1.30.9-1~trixie
