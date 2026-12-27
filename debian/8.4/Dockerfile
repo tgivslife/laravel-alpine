@@ -10,6 +10,7 @@ ARG PHP_VERSION=8.4.29
 ARG PHP_SHA256=f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47
 ARG NGINX_VERSION=1.30.9-1~trixie
 ARG COMPOSER_VERSION=2.11.4
+ARG REDIS_VERSION=6.4.0
 ARG NODE_VERSION=24.24.0
 ARG NODE_SHA256_ARM64=1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31
 ARG NODE_SHA256_X64=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
@@ -283,6 +284,8 @@ RUN set -eux; \
 
 FROM builder AS extensions
 
+ARG REDIS_VERSION
+
 RUN set -eux; \
 	apt-get update; \
 	apt-get install -y --no-install-recommends \
@@ -311,7 +314,7 @@ RUN set -eux; \
 		zip \
 	; \
 	\
-	pecl install -o -f redis; \
+	pecl install -o -f "redis-$REDIS_VERSION"; \
 	docker-php-ext-enable redis; \
 	rm -rf /tmp/pear ~/.pearrc; \
 # pecl doesn't strip its build (docker-php-ext-install does)

@@ -76,6 +76,7 @@ Version arguments, with their defaults set at the top of the [Dockerfile](./Dock
 - `PHP_VERSION`, `PHP_SHA256` - PHP version compiled from source and the checksum of its `.tar.xz` source tarball (listed on [php.net/downloads](https://www.php.net/downloads.php))
 - `NGINX_VERSION` - version of the `nginx` package from the nginx.org stable repository (e.g. `1.30.5-1~trixie`)
 - `COMPOSER_VERSION` - Composer version installed in the `-build` image
+- `REDIS_VERSION` - version of the [phpredis](https://pecl.php.net/package/redis) extension
 - `NODE_VERSION`, `NODE_SHA256_X64`, `NODE_SHA256_ARM64` - NodeJs version installed in the `-build` image and the checksums of its official binaries
 - `NPM_VERSION`, `NPM_SHA256` - Npm version installed in the `-build` image and the checksum of its tarball
 
