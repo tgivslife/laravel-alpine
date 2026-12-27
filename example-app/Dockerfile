@@ -1,5 +1,5 @@
 ARG REGISTRY=docker.io/stsdockerhub
-ARG LARAVEL_TRIXIE_VERSION=8.5.8-laravel-trixie
+ARG LARAVEL_TRIXIE_VERSION=8.5.14-laravel-trixie
 
 FROM ${REGISTRY}/php:${LARAVEL_TRIXIE_VERSION}-build AS build-container
 
