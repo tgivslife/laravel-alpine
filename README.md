@@ -31,6 +31,7 @@ PHP is compiled from source on `debian:*-slim` (based on the official docker-lib
 
 | Folder                               | Base                 | Published by   |
 |--------------------------------------|----------------------|----------------|
+| [debian/8.6](./debian/8.6/README.md) | `debian:trixie-slim` | GitHub Actions |
 | [debian/8.5](./debian/8.5/README.md) | `debian:trixie-slim` | GitHub Actions |
 | [debian/8.4](./debian/8.4/README.md) | `debian:trixie-slim` | GitHub Actions |
 
@@ -102,7 +103,7 @@ Version arguments (`PHP_VERSION`, `ALPINE_VERSION`, ...) are listed in each imag
 
 ## Environment variables
 
-Set at runtime with `--env` (_docker run --env VAR1=value1_). The defaults below apply to every image (8.4, 8.5, 8.6, debian/8.4, debian/8.5).
+Set at runtime with `--env` (_docker run --env VAR1=value1_). The defaults below apply to every image (8.4, 8.5, 8.6, debian/8.4, debian/8.5, debian/8.6).
 
 #### OS
 
@@ -173,6 +174,7 @@ Each image has its own workflow, which reads the versions from that image's `Doc
 | Image      | Dockerfile                                       | Workflow                                               | Tag pattern                  |
 |------------|--------------------------------------------------|--------------------------------------------------------|------------------------------|
 | 8.6        | [8.6/Dockerfile](./8.6/Dockerfile)               | [8.6-alpine.yml](./.github/workflows/8.6-alpine.yml)   | `8.6.*-laravel-alpine*`      |
+| debian/8.6 | [debian/8.6/Dockerfile](./debian/8.6/Dockerfile) | [8.6-debian.yml](./.github/workflows/8.6-debian.yml)   | `8.6.*-laravel-trixie`       |
 | 8.5        | [8.5/Dockerfile](./8.5/Dockerfile)               | [8.5-alpine.yml](./.github/workflows/8.5-alpine.yml)   | `8.5.*-laravel-alpine*`      |
 | debian/8.5 | [debian/8.5/Dockerfile](./debian/8.5/Dockerfile) | [8.5-debian.yml](./.github/workflows/8.5-debian.yml)   | `8.5.*-laravel-trixie`       |
 | 8.4        | [8.4/Dockerfile](./8.4/Dockerfile)               | [8.4-alpine.yml](./.github/workflows/8.4-alpine.yml)   | `8.4.*-laravel-alpine*`      |
