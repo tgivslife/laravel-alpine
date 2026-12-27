@@ -76,5 +76,6 @@ Version arguments, with their defaults set at the top of the [Dockerfile](./Dock
 - `PHP_VERSION` - PHP version of the base image
 - `NGINX_VERSION` - version of the `nginx` package from the nginx.org stable repository (e.g. `1.30.6-r1`)
 - `COMPOSER_VERSION` - Composer version installed in the `-build` image
+- `REDIS_VERSION` - version of the [phpredis](https://pecl.php.net/package/redis) extension
 
 Plus the [common build arguments](../README.md#build-image) (`INCLUDE_BUILD_TOOLS`, `REGISTRY`).

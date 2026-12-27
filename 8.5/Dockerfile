@@ -2,6 +2,7 @@ ARG ALPINE_VERSION=3.24
 ARG PHP_VERSION=8.5.14
 ARG NGINX_VERSION=1.30.9-r1
 ARG COMPOSER_VERSION=2.11.4
+ARG REDIS_VERSION=6.4.0
 ARG REGISTRY=docker.io
 ARG INCLUDE_BUILD_TOOLS=false
 
@@ -37,6 +38,8 @@ ENV TZ="Europe/Bucharest" \
     NGINX_WORKER_RLIMIT_NOFILE="65535" \
     NGINX_WORKER_CONNECTIONS="4096"
 
+ARG REDIS_VERSION
+
 # Upgrade the base image's packages, as it can lag behind Alpine's security fixes (e.g. busybox)
 # Add Build Dependencies | # Configure & Install Extension | # Remove Build Dependencies | # Add runtime deps
 RUN apk upgrade --no-cache \
@@ -66,7 +69,7 @@ RUN apk upgrade --no-cache \
     && docker-php-ext-configure gd --with-jpeg=/usr/include/ --with-freetype=/usr/include/ \
     && docker-php-ext-configure pgsql --with-pgsql=/usr/local/pgsql \
     && docker-php-ext-configure zip \
-    && pecl install -o -f redis \
+    && pecl install -o -f "redis-${REDIS_VERSION}" \
     && rm -rf /tmp/pear \
     && docker-php-ext-enable redis \
     && docker-php-ext-install pdo \
